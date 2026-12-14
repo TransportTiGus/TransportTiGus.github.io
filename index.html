@@ -6,35 +6,44 @@
 <meta name="description" content="Ti-Gus Transport : une compagnie de transport québécoise en construction. Chauffeurs payés à l'heure, fret traité avec respect. Ça roule, les amis !">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tigustransport.com/">
+<link rel="icon" type="image/png" href="logo.png">
 <title>Ti-Gus Transport | Compagnie de transport québécoise</title>
 <style>
   :root {
     --navy: #16213e;
     --navy-deep: #0d1224;
+    --blue: #1f3a93;
+    --blue-soft: #3b5bb5;
     --silver: #c7cdd6;
-    --silver-bright: #e8ecf1;
-    --gold: #b08d3e;
-    --gold-light: #d9c99a;
-    --cream: #f5f2ea;
+    --silver-mid: #dfe3ea;
+    --silver-bg: #eef0f4;
     --white: #ffffff;
+    --text-dark: #23252b;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-    background: var(--navy-deep);
-    color: var(--cream);
+    background: var(--silver-bg);
+    color: var(--text-dark);
     line-height: 1.7;
   }
   .lang-en { display: none; }
   body.en .lang-fr { display: none; }
   body.en .lang-en { display: block; }
+
+  .honeycomb {
+    background-color: var(--navy-deep);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cg fill='none' stroke='%233b5bb5' stroke-opacity='0.35' stroke-width='2'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100'/%3E%3Cpath d='M28 0L28 34'/%3E%3Cpath d='M56 50L28 66'/%3E%3Cpath d='M0 50L28 66'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
   header {
-    background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 100%);
-    border-bottom: 3px solid var(--gold);
-    padding: 18px 20px;
+    background: var(--white);
+    border-bottom: 3px solid var(--blue);
+    padding: 14px 20px;
     position: sticky;
     top: 0;
     z-index: 10;
+    box-shadow: 0 2px 12px rgba(13, 18, 36, 0.12);
   }
   .header-inner {
     max-width: 1000px;
@@ -45,23 +54,15 @@
     flex-wrap: wrap;
     gap: 10px;
   }
-  .brand { display: flex; align-items: center; gap: 14px; }
   .brand-logo {
-    width: 54px;
     height: 54px;
+    width: auto;
     border-radius: 10px;
-    background: var(--white);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 30px;
-    flex-shrink: 0;
+    display: block;
   }
-  .brand-name { font-size: 20px; font-weight: bold; color: var(--silver-bright); letter-spacing: 1px; }
-  .brand-sub { font-size: 12px; color: var(--gold-light); letter-spacing: 2px; text-transform: uppercase; }
   .lang-btn {
-    background: var(--gold);
-    color: var(--navy-deep);
+    background: var(--blue);
+    color: var(--white);
     border: none;
     padding: 10px 22px;
     font-size: 15px;
@@ -70,111 +71,136 @@
     border-radius: 6px;
     cursor: pointer;
   }
-  .lang-btn:hover { background: var(--gold-light); }
-  .hero {
-    background:
-      radial-gradient(circle at 80% 20%, rgba(176, 141, 62, 0.15) 0%, transparent 50%),
-      linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
-    padding: 80px 20px 70px 20px;
-    text-align: center;
+  .lang-btn:hover { background: var(--navy); }
+
+  .banner-wrap {
+    max-width: 1100px;
+    margin: 30px auto 0 auto;
+    padding: 0 20px;
   }
-  .hero-inner { max-width: 800px; margin: 0 auto; }
-  .hero-beaver {
-    width: 150px;
-    height: 150px;
-    margin: 0 auto 25px auto;
-    border-radius: 50%;
-    background: var(--cream);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 85px;
-    box-shadow: 0 0 0 4px var(--gold), 0 12px 35px rgba(0, 0, 0, 0.5);
+  .banner-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(13, 18, 36, 0.25);
+    border: 1px solid var(--silver);
+  }
+
+  .hero {
+    margin: 35px auto 0 auto;
+    max-width: 1100px;
+    padding: 0 20px;
+  }
+  .hero-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 45px 30px;
+    text-align: center;
+    border-top: 5px solid var(--blue);
+    box-shadow: 0 6px 20px rgba(13, 18, 36, 0.08);
   }
   .hero-title {
-    font-size: 44px;
+    font-size: 38px;
     font-weight: 900;
-    color: var(--silver-bright);
-    letter-spacing: 3px;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+    color: var(--navy);
+    letter-spacing: 2px;
     margin-bottom: 6px;
   }
-  .hero-tagline { font-size: 19px; color: var(--gold-light); font-style: italic; margin-bottom: 30px; }
-  .hero-para { font-size: 17px; color: var(--silver); max-width: 620px; margin: 0 auto; }
-  section { max-width: 1000px; margin: 0 auto; padding: 55px 20px; }
+  .hero-tagline {
+    font-size: 19px;
+    color: var(--blue);
+    font-style: italic;
+    margin-bottom: 22px;
+  }
+  .hero-para {
+    font-size: 17px;
+    color: var(--text-dark);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  section { max-width: 1000px; margin: 0 auto; padding: 45px 20px; }
   .section-title {
     font-size: 26px;
-    color: var(--gold);
+    color: var(--navy);
     margin-bottom: 25px;
-    border-bottom: 1px solid rgba(199, 205, 214, 0.25);
+    border-bottom: 3px solid var(--blue);
     padding-bottom: 10px;
     letter-spacing: 1px;
   }
   .card {
-    background: var(--navy);
-    border-radius: 10px;
+    background: var(--white);
+    border-radius: 12px;
     padding: 28px;
     margin-bottom: 20px;
-    border-left: 4px solid var(--gold);
+    border-left: 5px solid var(--blue);
+    box-shadow: 0 4px 14px rgba(13, 18, 36, 0.07);
   }
-  .card h3 { color: var(--silver-bright); font-size: 19px; margin-bottom: 10px; }
-  .card p { color: var(--silver); font-size: 16px; }
+  .card h3 { color: var(--navy); font-size: 19px; margin-bottom: 10px; }
+  .card p { color: var(--text-dark); font-size: 16px; }
+
   .pillars { display: grid; gap: 20px; }
   @media (min-width: 800px) { .pillars { grid-template-columns: 1fr 1fr 1fr; } }
   .pillar {
-    background: var(--navy);
-    border-radius: 10px;
+    background: var(--white);
+    border-radius: 12px;
     padding: 26px 22px;
     text-align: center;
-    border-top: 3px solid var(--gold);
+    border-top: 5px solid var(--blue);
+    box-shadow: 0 4px 14px rgba(13, 18, 36, 0.07);
   }
-  .pillar-icon { font-size: 40px; margin-bottom: 12px; }
-  .pillar h3 { color: var(--silver-bright); font-size: 18px; margin-bottom: 10px; }
-  .pillar p { color: var(--silver); font-size: 15px; }
+  .pillar h3 { color: var(--navy); font-size: 18px; margin-bottom: 10px; }
+  .pillar p { color: var(--text-dark); font-size: 15px; }
+
+  .mission-wrap { max-width: 1000px; margin: 0 auto; padding: 10px 20px 55px 20px; }
   .mission {
-    background: var(--navy);
-    border-radius: 12px;
+    border-radius: 14px;
     padding: 45px 30px;
     text-align: center;
-    border: 1px solid rgba(176, 141, 62, 0.4);
+    color: var(--silver-mid);
   }
   .mission-quote {
     font-size: 22px;
     font-style: italic;
-    color: var(--silver-bright);
-    max-width: 700px;
+    color: var(--white);
+    max-width: 720px;
     margin: 0 auto 15px auto;
   }
-  .mission-sub { color: var(--gold-light); font-size: 15px; letter-spacing: 2px; text-transform: uppercase; }
+  .mission-sub {
+    color: var(--silver);
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
   footer {
     background: var(--navy-deep);
-    border-top: 3px solid var(--gold);
+    border-top: 3px solid var(--blue);
     padding: 35px 20px 45px 20px;
     text-align: center;
   }
-  .footer-slogan { font-size: 22px; font-weight: bold; color: var(--gold-light); margin-bottom: 8px; letter-spacing: 1px; }
+  .footer-logo { height: 70px; width: auto; border-radius: 10px; margin: 0 auto 18px auto; display: block; background: var(--white); padding: 6px; }
+  .footer-slogan { font-size: 22px; font-weight: bold; color: var(--white); margin-bottom: 8px; letter-spacing: 1px; }
   .footer-slogan-en { font-size: 16px; color: var(--silver); margin-bottom: 20px; }
-  .footer-note { font-size: 13px; color: rgba(199, 205, 214, 0.55); }
+  .footer-note { font-size: 13px; color: rgba(199, 205, 214, 0.6); }
 </style>
 </head>
 <body>
 
 <header>
   <div class="header-inner">
-    <div class="brand">
-      <div class="brand-logo">🦫</div>
-      <div>
-        <div class="brand-name">TI-GUS TRANSPORT</div>
-        <div class="brand-sub">Compagnie québécoise en construction</div>
-      </div>
-    </div>
+    <img src="logo.png" alt="Ti-Gus Transport" class="brand-logo">
     <button class="lang-btn" onclick="toggleLang()">EN</button>
   </div>
 </header>
 
+<div class="banner-wrap">
+  <img src="banner.jpg" alt="Ti-Gus Transport, ça roule les amis" class="banner-img">
+</div>
+
 <div class="hero">
-  <div class="hero-inner">
-    <div class="hero-beaver">🦫</div>
+  <div class="hero-card">
     <div class="lang-fr">
       <h1 class="hero-title">TI-GUS TRANSPORT</h1>
       <div class="hero-tagline">Ça roule, les amis !</div>
@@ -216,17 +242,14 @@
   <h2 class="section-title lang-en">Our foundations</h2>
   <div class="pillars">
     <div class="pillar">
-      <div class="pillar-icon">⏱️</div>
       <div class="lang-fr"><h3>Payés à l'heure</h3><p>Chauffeurs payés à l'heure, pas au mille. Temps d'attente compté. Personne pressé. Le rythme de la route appartient à la sécurité, pas au compte de banque.</p></div>
       <div class="lang-en"><h3>Paid by the hour</h3><p>Drivers paid by the hour, not the mile. Waiting time counted. Nobody rushed. The rhythm of the road belongs to safety, not the bank account.</p></div>
     </div>
     <div class="pillar">
-      <div class="pillar-icon">🏦</div>
       <div class="lang-fr"><h3>Notre propre banque</h3><p>Financement construit sur une fondation d'assurance vie participative. Quand viendra le camion numéro un, on empruntera contre notre propre actif. Pas tous les oeufs dans des paniers qu'on ne contrôle pas.</p></div>
       <div class="lang-en"><h3>Our own bank</h3><p>Financing built on a participating whole life foundation. When truck number one comes, we borrow against our own asset. No piling every egg into baskets we don't control.</p></div>
     </div>
     <div class="pillar">
-      <div class="pillar-icon">💰</div>
       <div class="lang-fr"><h3>Le portefeuille reste au chauffeur</h3><p>Péages, carburant, balances : jamais payés de la poche du chauffeur. Tout atterrit sur une seule facture de compagnie, automatiquement. Le respect commence par les détails.</p></div>
       <div class="lang-en"><h3>The wallet stays with the driver</h3><p>Tolls, fuel, scales: never out of the driver's pocket. Everything lands on one company invoice, automatically. Respect starts with the details.</p></div>
     </div>
@@ -248,18 +271,17 @@
   </div>
 </section>
 
-<section>
-  <h2 class="section-title lang-fr">Notre mission</h2>
-  <h2 class="section-title lang-en">Our mission</h2>
-  <div class="mission">
+<div class="mission-wrap">
+  <div class="mission honeycomb">
     <p class="mission-quote lang-fr">« Se présenter quand on le promet. Réparer avant que ça casse. Bien payer les chauffeurs. Saluer les enfants. La vie est assez dure : sois le camion qui fait sourire quelqu'un un mardi matin gris. »</p>
     <p class="mission-quote lang-en">"Show up when you promise. Fix it before it breaks. Pay the drivers well. Wave at kids. Life is hard enough: be the truck that makes someone smile on a grey Tuesday morning."</p>
     <div class="mission-sub lang-fr">La philosophie de Ti-Gus</div>
     <div class="mission-sub lang-en">The Ti-Gus philosophy</div>
   </div>
-</section>
+</div>
 
 <footer>
+  <img src="logo.png" alt="Logo Ti-Gus Transport" class="footer-logo">
   <div class="footer-slogan">Ça roule, les amis !</div>
   <div class="footer-slogan-en">Let's roll, friends!</div>
   <p class="footer-note lang-fr">Site officiel de Ti-Gus Transport, compagnie en construction. Fondé au Québec.</p>
