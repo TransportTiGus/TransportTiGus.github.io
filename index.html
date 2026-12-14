@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ti-Gus Transport : une compagnie de transport québécoise en construction. Chauffeurs payés à l'heure, fret traité avec respect. Ça roule, les amis !">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://transporttigus.com/">
+<title>Ti-Gus Transport | Compagnie de transport québécoise</title>
+<style>
+  :root {
+    --navy: #16213e;
+    --navy-deep: #0d1224;
+    --silver: #c7cdd6;
+    --silver-bright: #e8ecf1;
+    --gold: #b08d3e;
+    --gold-light: #d9c99a;
+    --cream: #f5f2ea;
+    --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    background: var(--navy-deep);
+    color: var(--cream);
+    line-height: 1.7;
+  }
+  .lang-en { display: none; }
+  body.en .lang-fr { display: none; }
+  body.en .lang-en { display: block; }
+  header {
+    background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 100%);
+    border-bottom: 3px solid var(--gold);
+    padding: 18px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .header-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand-logo {
+    width: 54px;
+    height: 54px;
+    border-radius: 10px;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    flex-shrink: 0;
+  }
+  .brand-name { font-size: 20px; font-weight: bold; color: var(--silver-bright); letter-spacing: 1px; }
+  .brand-sub { font-size: 12px; color: var(--gold-light); letter-spacing: 2px; text-transform: uppercase; }
+  .lang-btn {
+    background: var(--gold);
+    color: var(--navy-deep);
+    border: none;
+    padding: 10px 22px;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .lang-btn:hover { background: var(--gold-light); }
+  .hero {
+    background:
+      radial-gradient(circle at 80% 20%, rgba(176, 141, 62, 0.15) 0%, transparent 50%),
+      linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+    padding: 80px 20px 70px 20px;
+    text-align: center;
+  }
+  .hero-inner { max-width: 800px; margin: 0 auto; }
+  .hero-beaver {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 25px auto;
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 85px;
+    box-shadow: 0 0 0 4px var(--gold), 0 12px 35px rgba(0, 0, 0, 0.5);
+  }
+  .hero-title {
+    font-size: 44px;
+    font-weight: 900;
+    color: var(--silver-bright);
+    letter-spacing: 3px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+    margin-bottom: 6px;
+  }
+  .hero-tagline { font-size: 19px; color: var(--gold-light); font-style: italic; margin-bottom: 30px; }
+  .hero-para { font-size: 17px; color: var(--silver); max-width: 620px; margin: 0 auto; }
+  section { max-width: 1000px; margin: 0 auto; padding: 55px 20px; }
+  .section-title {
+    font-size: 26px;
+    color: var(--gold);
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgba(199, 205, 214, 0.25);
+    padding-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .card {
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 28px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--gold);
+  }
+  .card h3 { color: var(--silver-bright); font-size: 19px; margin-bottom: 10px; }
+  .card p { color: var(--silver); font-size: 16px; }
+  .pillars { display: grid; gap: 20px; }
+  @media (min-width: 800px) { .pillars { grid-template-columns: 1fr 1fr 1fr; } }
+  .pillar {
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 26px 22px;
+    text-align: center;
+    border-top: 3px solid var(--gold);
+  }
+  .pillar-icon { font-size: 40px; margin-bottom: 12px; }
+  .pillar h3 { color: var(--silver-bright); font-size: 18px; margin-bottom: 10px; }
+  .pillar p { color: var(--silver); font-size: 15px; }
+  .mission {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 45px 30px;
+    text-align: center;
+    border: 1px solid rgba(176, 141, 62, 0.4);
+  }
+  .mission-quote {
+    font-size: 22px;
+    font-style: italic;
+    color: var(--silver-bright);
+    max-width: 700px;
+    margin: 0 auto 15px auto;
+  }
+  .mission-sub { color: var(--gold-light); font-size: 15px; letter-spacing: 2px; text-transform: uppercase; }
+  footer {
+    background: var(--navy-deep);
+    border-top: 3px solid var(--gold);
+    padding: 35px 20px 45px 20px;
+    text-align: center;
+  }
+  .footer-slogan { font-size: 22px; font-weight: bold; color: var(--gold-light); margin-bottom: 8px; letter-spacing: 1px; }
+  .footer-slogan-en { font-size: 16px; color: var(--silver); margin-bottom: 20px; }
+  .footer-note { font-size: 13px; color: rgba(199, 205, 214, 0.55); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">🦫</div>
+      <div>
+        <div class="brand-name">TI-GUS TRANSPORT</div>
+        <div class="brand-sub">Compagnie québécoise en construction</div>
+      </div>
+    </div>
+    <button class="lang-btn" onclick="toggleLang()">EN</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-beaver">🦫</div>
+    <div class="lang-fr">
+      <h1 class="hero-title">TI-GUS TRANSPORT</h1>
+      <div class="hero-tagline">Ça roule, les amis !</div>
+      <p class="hero-para">Une compagnie de transport québécoise en construction. Pas encore sur la route, mais les fondations se bâtissent selon des valeurs simples : respecter les chauffeurs, payer à l'heure, tenir parole.</p>
+    </div>
+    <div class="lang-en">
+      <h1 class="hero-title">TI-GUS TRANSPORT</h1>
+      <div class="hero-tagline">Let's roll, friends!</div>
+      <p class="hero-para">A Quebec trucking company in the making. Not on the road yet, but the foundations are being built on simple values: respect drivers, pay by the hour, keep your word.</p>
+    </div>
+  </div>
+</div>
+
+<section>
+  <h2 class="section-title lang-fr">Qui sommes-nous</h2>
+  <h2 class="section-title lang-en">Who we are</h2>
+  <div class="lang-fr">
+    <div class="card">
+      <h3>L'histoire de Ti-Gus</h3>
+      <p>Ti-Gus, c'est Gustave, un castor bûcheron à la retraite qui a passé sa vie à déplacer du bois sans jamais manquer une livraison. Un jour, il a regardé l'autoroute passer près de son étang, et il a compris : le bois arrête de bouger tout seul le jour où personne ne le porte. Alors il a pris sa classe 1 et il s'est tourné vers le fret.</p>
+    </div>
+    <div class="card">
+      <p>Derrière le castor, il y a un vrai chemin : celui d'un chauffeur professionnel qui roule depuis des années et qui construit sa propre flotte, la vraie façon de faire. Pas de raccourcis, pas de montage douteux. Une entreprise bâtie par quelqu'un qui connaît la route, parce qu'il y travaille déjà.</p>
+    </div>
+  </div>
+  <div class="lang-en">
+    <div class="card">
+      <h3>The story of Ti-Gus</h3>
+      <p>Ti-Gus is Gustave, a retired lumberjack beaver who spent his life moving wood and never once missed a delivery. One day he watched the highway pass by his pond and understood: wood stops moving itself the day nobody carries it. So he got his Class 1 and turned to freight.</p>
+    </div>
+    <div class="card">
+      <p>Behind the beaver stands a real road: a professional driver with years behind the wheel, building his own fleet the right way. No shortcuts, no shady setups. A company built by someone who knows the road, because he's already working it.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title lang-fr">Nos fondations</h2>
+  <h2 class="section-title lang-en">Our foundations</h2>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-icon">⏱️</div>
+      <div class="lang-fr"><h3>Payés à l'heure</h3><p>Chauffeurs payés à l'heure, pas au mille. Temps d'attente compté. Personne pressé. Le rythme de la route appartient à la sécurité, pas au compte de banque.</p></div>
+      <div class="lang-en"><h3>Paid by the hour</h3><p>Drivers paid by the hour, not the mile. Waiting time counted. Nobody rushed. The rhythm of the road belongs to safety, not the bank account.</p></div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">🏦</div>
+      <div class="lang-fr"><h3>Notre propre banque</h3><p>Financement construit sur une fondation d'assurance vie participative. Quand viendra le camion numéro un, on empruntera contre notre propre actif. Pas tous les oeufs dans des paniers qu'on ne contrôle pas.</p></div>
+      <div class="lang-en"><h3>Our own bank</h3><p>Financing built on a participating whole life foundation. When truck number one comes, we borrow against our own asset. No piling every egg into baskets we don't control.</p></div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">💰</div>
+      <div class="lang-fr"><h3>Le portefeuille reste au chauffeur</h3><p>Péages, carburant, balances : jamais payés de la poche du chauffeur. Tout atterrit sur une seule facture de compagnie, automatiquement. Le respect commence par les détails.</p></div>
+      <div class="lang-en"><h3>The wallet stays with the driver</h3><p>Tolls, fuel, scales: never out of the driver's pocket. Everything lands on one company invoice, automatically. Respect starts with the details.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title lang-fr">Notre objectif</h2>
+  <h2 class="section-title lang-en">Our goal</h2>
+  <div class="lang-fr">
+    <div class="card">
+      <p>Construire une flotte québécoise reconnue pour sa sécurité, son respect des chauffeurs et son honnêteté. Des camions intelligents, des chauffeurs bien payés, du fret qui bouge à l'heure. D'abord le Québec, ensuite toute l'Amérique du Nord. Un camion à la fois, sans dettes douteuses, en tenant chaque promesse.</p>
+    </div>
+  </div>
+  <div class="lang-en">
+    <div class="card">
+      <p>To build a Quebec fleet known for safety, driver respect and honesty. Smart trucks, well-paid drivers, freight that moves on time. Quebec first, then all of North America. One truck at a time, with no shady debts, keeping every promise.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title lang-fr">Notre mission</h2>
+  <h2 class="section-title lang-en">Our mission</h2>
+  <div class="mission">
+    <p class="mission-quote lang-fr">« Se présenter quand on le promet. Réparer avant que ça casse. Bien payer les chauffeurs. Saluer les enfants. La vie est assez dure : sois le camion qui fait sourire quelqu'un un mardi matin gris. »</p>
+    <p class="mission-quote lang-en">"Show up when you promise. Fix it before it breaks. Pay the drivers well. Wave at kids. Life is hard enough: be the truck that makes someone smile on a grey Tuesday morning."</p>
+    <div class="mission-sub lang-fr">La philosophie de Ti-Gus</div>
+    <div class="mission-sub lang-en">The Ti-Gus philosophy</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-slogan">Ça roule, les amis !</div>
+  <div class="footer-slogan-en">Let's roll, friends!</div>
+  <p class="footer-note lang-fr">Site officiel de Ti-Gus Transport, compagnie en construction. Fondé au Québec.</p>
+  <p class="footer-note lang-en">Official site of Ti-Gus Transport, a company in the making. Founded in Quebec.</p>
+</footer>
+
+<script>
+function toggleLang() {
+  var btn = document.querySelector('.lang-btn');
+  if (document.body.classList.contains('en')) {
+    document.body.classList.remove('en');
+    btn.textContent = 'EN';
+    document.documentElement.lang = 'fr';
+  } else {
+    document.body.classList.add('en');
+    btn.textContent = 'FR';
+    document.documentElement.lang = 'en';
+  }
+}
+</script>
+
+</body>
+</html>
